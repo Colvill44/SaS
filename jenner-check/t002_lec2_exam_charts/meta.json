@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_lec2_exam_charts",
+  "source_file": "LEC2 .sas",
+  "source_blob_sha": "40c46c2c87890180284965fef822a8e83e864ed9",
+  "source_commit": "b0339c341041fd72ab405de70cb6cbd4f95b567a",
+  "notes": "Nine-row exam data inline: PROC MEANS, GCHART VBAR/HBAR/PIE, GPLOT, UNIVARIATE. Script unmodified."
+}

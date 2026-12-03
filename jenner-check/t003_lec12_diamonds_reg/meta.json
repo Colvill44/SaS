@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_lec12_diamonds_reg",
+  "source_file": "lec 12.sas",
+  "source_blob_sha": "b0b0a646f99f4fce1e3f565d1cd0fb4463d139d4",
+  "source_commit": "b0339c341041fd72ab405de70cb6cbd4f95b567a",
+  "notes": "Diamonds weight/price data inline: PRINT, GPLOT, PROC REG with CLB CLM CLI. Fragment is lines 28-end of the source (the second half of the file); unmodified."
+}

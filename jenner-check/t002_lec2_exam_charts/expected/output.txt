@@ -1,0 +1,126 @@
+                                                   The Jenner System              16:36 Thursday, December 3, 2026     1
+
+                                 Obs    SUBJECT    GENDER    EXAM1    EXAM2    HWGRADE
+
+                                  1        10        M         80       84        A
+                                  2         7        M         85       89        A
+                                  3         4        F         90       86        B
+                                  4        20        M         82       85        B
+                                  5        25        F         94       94        A
+                                  6        14        F         88       84        C
+                                  7        11        M         85       90        A
+                                  8         8        F         80       85        C
+                                  9        16        F         87       87        B
+
+
+                                                   The Jenner System              16:36 Thursday, December 3, 2026     2
+
+                                                  The MEANS Procedure
+
+                        Variable         Minimum         Maximum            Mean         Std Dev
+                        ------------------------------------------------------------------------
+                        EXAM1         80.0000000      94.0000000      85.6666667       4.6636895
+                        EXAM2         84.0000000      94.0000000      87.1111111       3.3333333
+                        ------------------------------------------------------------------------
+
+
+                                                   The Jenner System              16:36 Thursday, December 3, 2026     3
+
+                                                      Obs    EXAM1
+
+                                                       1       80
+                                                       2       85
+                                                       3       90
+                                                       4       82
+                                                       5       94
+                                                       6       88
+                                                       7       85
+                                                       8       80
+                                                       9       87
+
+
+                                                   The Jenner System              16:36 Thursday, December 3, 2026     4
+
+PROC GPLOT Output
+Data: WORK.TEST
+
+Variables: SUBJECT, GENDER, EXAM1, EXAM2, HWGRADE
+
+   SUBJECT      GENDER       EXAM1       EXAM2     HWGRADE
+----------  ----------  ----------  ----------  ----------
+        10           M          80          84           A
+         7           M          85          89           A
+         4           F          90          86           B
+        20           M          82          85           B
+        25           F          94          94           A
+        14           F          88          84           C
+        11           M          85          90           A
+         8           F          80          85           C
+        16           F          87          87           B
+
+SUBJECT: N=9, Min=4, Max=25, Mean=12.7778, Sum=115
+EXAM1: N=9, Min=80, Max=94, Mean=85.6667, Sum=771
+EXAM2: N=9, Min=84, Max=94, Mean=87.1111, Sum=784
+
+                                                   The Jenner System              16:36 Thursday, December 3, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  EXAM1
+
+                                                        Moments
+
+                            N                           9    Sum Weights                  9
+                            Mean               85.6666667    Sum Observations           771
+                            Std Deviation      4.66368953    Variance                 21.75
+                            Skewness           0.41405725    Kurtosis            -0.3523394
+                            Uncorrected SS          66223    Corrected SS               174
+                            Coeff Variation    5.44399556    Std Error Mean      1.55456318
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     85.66667     Std Deviation            4.66369
+                                 Median   85.00000     Variance                21.75000
+                                 Mode     80.00000     Range                   14.00000
+                                                       Interquartile Range      6.00000
+
+     Note: The mode displayed is the smallest of 2 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  55.10658    Pr > |t|    <.0001
+                                    Sign           M       4.5    Pr >= |M|   0.0039
+                                    Signed Rank    S      22.5    Pr >= |S|   0.0039
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max          94
+                                                99%               94
+                                                95%               94
+                                                90%               94
+                                                75% Q3            88
+                                                50% Median        85
+                                                25% Q1            82
+                                                10%               80
+                                                5%                80
+                                                1%                80
+                                                0% Min            80
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                               80         8        85         7
+                                               80         1        87         9
+                                               82         4        88         6
+                                               85         7        90         3
+                                               85         2        94         5
+

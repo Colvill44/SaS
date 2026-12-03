@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-03T16:36:11.336492Z",
+  "_captured_run_id": "r_37597b3c9eac4fdab350563ee4f2758d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: DATA WORK.DIAMONDS",
+    "NOTE: Processing inline DATALINES (7 lines)",
+    "NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

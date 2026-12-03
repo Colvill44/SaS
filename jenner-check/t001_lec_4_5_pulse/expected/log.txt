@@ -1,0 +1,91 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4
+5          data pulse;
+6          input  id pulse1 pulse2 run smokes sex height weight activity;
+7          datalines;
+100        ;
+NOTE: DATA WORK.PULSE
+
+NOTE: Processing inline DATALINES (92 lines)
+
+NOTE: The data set WORK.PULSE has 92 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101        PROC PRINT;
+102        RUN;
+NOTE: PROC PRINT data=WORK.PULSE
+
+NOTE: PROC PRINT completed: 92 observations printed, 9 variables
+
+NOTE: There were 92 observations read from the data set WORK.PULSE.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+103        data pulse_new;
+104
+105        set pulse;
+106
+107        bmi = (weight*703)/(height**2);
+108
+109        run;
+NOTE: DATA WORK.PULSE_NEW
+
+
+NOTE: There were 92 observations read from the data set WORK.PULSE.
+NOTE: The data set WORK.PULSE_NEW has 92 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+110        PROC PRINT data = pulse_new;
+111        RUN;
+NOTE: PROC PRINT data=WORK.PULSE_NEW
+
+NOTE: PROC PRINT completed: 92 observations printed, 10 variables
+
+NOTE: There were 92 observations read from the data set WORK.PULSE_NEW.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+112        PROC MEANS  data=pulse min max mean std;
+113        VAR pulse1 pulse2;
+114        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+115
+116        PROC MEANS data=pulse lclm uclm alpha=0.10; /* 90% Confidence Interval*/
+117        VAR pulse1;
+118        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+119
+120        PROC MEANS data=pulse lclm uclm alpha=0.05; /* 95% Confidence Interval*/
+121        VAR pulse2 height;
+122        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+123
+124
+125
+126        PROC TTEST data=pulse H0=70 SIDES=2 plots=none; /* Two tailed test */
+127        VAR pulse1;
+128        Run;
+NOTE: PROC TTEST data=WORK.PULSE
+
+NOTE: PROC TTEST statement used.
+129
+130        PROC TTEST data=pulse H0=70 SIDES=U plots=none;  /* Right (Upper) tailed test */
+131        VAR pulse1;
+132        Run;
+NOTE: PROC TTEST data=WORK.PULSE
+
+NOTE: PROC TTEST statement used.
+133        PROC TTEST data=pulse H0=70 SIDES=L plots=none; /* Left (Lower)  tailed test */
+134        VAR pulse1;
+135        Run;
+NOTE: PROC TTEST data=WORK.PULSE
+
+NOTE: PROC TTEST statement used.

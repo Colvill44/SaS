@@ -1,0 +1,93 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          DATA TEST;
+5          INPUT SUBJECT GENDER$  EXAM1 EXAM2
+6          HWGRADE $;
+7          DATALINES;
+17         ;
+NOTE: DATA WORK.TEST
+
+NOTE: Processing inline DATALINES (9 lines)
+
+NOTE: The data set WORK.TEST has 9 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18         PROC PRINT;
+19         RUN;
+NOTE: PROC PRINT data=WORK.TEST
+
+NOTE: PROC PRINT completed: 9 observations printed, 5 variables
+
+NOTE: There were 9 observations read from the data set WORK.TEST.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+20
+21         PROC MEANS  data=TEST min max mean std;
+22         VAR EXAM1 EXAM2;
+23         RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+24
+25         PROC PRINT data=TEST;
+26         Var EXAM1;
+27         run;
+NOTE: PROC PRINT data=WORK.TEST
+
+NOTE: PROC PRINT completed: 9 observations printed, 1 variables
+
+NOTE: There were 9 observations read from the data set WORK.TEST.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+28
+29
+30         PROC GCHART data=TEST;
+31         VBAR EXAM1/discrete;
+32         run;
+33
+34         PROC GCHART data=TEST;
+NOTE: PROC GCHART data=WORK.TEST
+
+NOTE: ODS plot written: ./ods_output/gchart_vbar.svg
+35         HBAR EXAM1/discrete;
+36         run;
+37
+38
+39         PROC GCHART data=TEST;
+NOTE: PROC GCHART data=WORK.TEST
+
+NOTE: ODS plot written: ./ods_output/gchart_hbar.svg
+40         PIE EXAM1/discrete;
+41         run;
+42
+43
+44         PROC GPLOT data=TEST;
+NOTE: PROC GCHART data=WORK.TEST
+
+NOTE: ODS plot written: ./ods_output/gchart_pie.svg
+45         PLOT EXAM1*EXAM2=GENDER;
+46         RUN;
+47
+48
+49         PROC UNIVARIATE data=TEST;
+NOTE: PROC GPLOT data=WORK.TEST
+
+50         VAR EXAM1;
+51         RUN;
+NOTE: PROC UNIVARIATE
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+NOTE: ODS plot written: ./ods_output/gplot_basic.svg

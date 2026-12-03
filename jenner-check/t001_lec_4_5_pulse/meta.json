@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_lec_4_5_pulse",
+  "source_file": "LEC 4-5.sas",
+  "source_blob_sha": "41e04f9e484833d25e3891a9ce3c564ca23ff70c",
+  "source_commit": "b0339c341041fd72ab405de70cb6cbd4f95b567a",
+  "notes": "Pulse data (92 rows inline): BMI data step, PROC MEANS with confidence limits, one- and two-sided PROC TTEST. Script unmodified."
+}
